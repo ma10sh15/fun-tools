@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fun Tools Hub – Viral Multi-Tool 🎉</title>
+  <meta name="description" content="Love Calculator, Age Calculator, Jokes, Shayari, aur Reels Saver Helper – sab ek hi jagah! WhatsApp share ke saath." />
+  <meta property="og:title" content="Fun Tools Hub – Viral Multi-Tool 🎉" />
+  <meta property="og:description" content="Love Calculator, Age Calculator, Jokes, Shayari, aur Reels Saver Helper – sab ek hi jagah!" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --bg1:#6a11cb; --bg2:#2575fc; --card:rgba(255,255,255,.12); --glass:rgba(255,255,255,.22);
+      --text:#ffffff; --accent:#ff4d8d; --accent-2:#22c55e; --shadow:0 8px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif; color:var(--text);
+      background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed; min-height:100dvh;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    header{
+      width:100%; position:sticky; top:0; backdrop-filter:saturate(1.2) blur(8px);
+      background:linear-gradient(135deg,rgba(0,0,0,.28),rgba(0,0,0,.18));
+      border-bottom:1px solid rgba(255,255,255,.15); z-index:10;
+    }
+    .wrap{max-width:1100px; width:100%; padding:14px 16px; margin:0 auto;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .brand .logo{width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,#ff7eb3,#ff758c);
+      display:grid; place-items:center; box-shadow:var(--shadow)}
+    .brand .logo span{font-size:20px}
+    .subtitle{opacity:.9; font-size:13px; margin-top:2px}
+
+    main{max-width:1100px; width:100%; padding:24px 16px 60px}
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .card{
+      grid-column:span 12;
+      background:var(--card); border:1px solid rgba(255,255,255,.18);
+      border-radius:22px; padding:18px; box-shadow:var(--shadow)
+    }
+    @media(min-width:640px){ .card{grid-column:span 6} }
+    @media(min-width:1024px){ .card{grid-column:span 4} }
+
+    h2{margin:4px 0 12px; font-size:20px}
+    .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    input[type="text"], input[type="date"], input[type="url"], textarea{
+      width:100%; padding:12px 14px; background:rgba(255,255,255,.15); color:var(--text);
+      border:1px solid rgba(255,255,255,.25); border-radius:12px; outline:none;
+    }
+    .stack{display:flex; flex-direction:column; gap:10px}
+    .btns{display:flex; flex-wrap:wrap; gap:10px}
+    button{
+      appearance:none; border:0; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600;
+      background:var(--accent); color:#fff; box-shadow:var(--shadow); transition:transform .06s ease;
+    }
+    button:hover{transform:translateY(-1px)}
+    .btn-secondary{background:var(--glass)}
+    .btn-success{background:var(--accent-2)}
+    .result{
+      margin-top:10px; padding:12px; border-radius:12px; background:rgba(0,0,0,.28);
+      border:1px dashed rgba(255,255,255,.22); min-height:42px; display:flex; align-items:center
+    }
+    .note{font-size:12px; opacity:.9}
+    footer{opacity:.85; padding:24px; font-size:13px}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); font-size:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo"><span>🎉</span></div>
+        <div>
+          <div>Fun Tools Hub</div>
+          <div class="subtitle">Love % • Age • Jokes • Shayari • Reels Saver Helper</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <!-- Love Calculator -->
+      <section class="card" id="love-card">
+        <h2>💖 Love Calculator</h2>
+        <div class="stack">
+          <input id="name1" type="text" placeholder="Aapka Naam"/>
+          <input id="name2" type="text" placeholder="Crush ka Naam"/>
+          <div class="btns">
+            <button onclick="calculateLove()">Check Love %</button>
+            <button class="btn-secondary" onclick="shareResult('loveResult')">WhatsApp Share</button>
+            <button class="btn-secondary" onclick="copyText('loveResult')">Copy</button>
+          </div>
+          <div id="loveResult" class="result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Age Calculator -->
+      <section class="card" id="age-card">
+        <h2>🎂 Age Calculator</h2>
+        <div class="stack">
+          <input id="dob" type="date" />
+          <div class="btns">
+            <button onclick="calculateAge()">Check Age</button>
+            <button class="btn-secondary" onclick="shareResult('ageResult')">WhatsApp Share</button>
+            <button class="btn-secondary" onclick="copyText('ageResult')">Copy</button>
+          </div>
+          <div id="ageResult" class="result" aria-live="polite"></div>
+          <div class="note">Exact years, months aur days ka breakdown milta hai.</div>
+        </div>
+      </section>
+
+      <!-- Random Jokes -->
+      <section class="card" id="joke-card">
+        <h2>😂 Random Joke</h2>
+        <div class="stack">
+          <div class="btns">
+            <button class="btn-success" onclick="generateJoke()">Get Joke</button>
+            <button class="btn-secondary" onclick="shareResult('jokeResult')">WhatsApp Share</button>
+            <button class="btn-secondary" onclick="copyText('jokeResult')">Copy</button>
+          </div>
+          <div id="jokeResult" class="result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Shayari Generator -->
+      <section class="card" id="shayari-card">
+        <h2>📝 Shayari Generator</h2>
+        <div class="stack">
+          <div class="controls">
+            <select id="shayariMood" style="flex:1; min-width:140px; padding:12px; border-radius:12px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); color:var(--text)">
+              <option value="love">Love</option>
+              <option value="dosti">Dosti</option>
+              <option value="motivational">Motivational</option>
+              <option value="sad">Sad</option>
+            </select>
+            <button onclick="generateShayari()">Generate</button>
+            <button class="btn-secondary" onclick="shareResult('shayariResult')">WhatsApp Share</button>
+            <button class="btn-secondary" onclick="copyText('shayariResult')">Copy</button>
+          </div>
+          <div id="shayariResult" class="result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Reels Saver Helper (Legal & Safe) -->
+      <section class="card" id="reels-card">
+        <h2>🎬 Reels Saver Helper (Legal & Safe)</h2>
+        <div class="stack">
+          <input id="reelUrl" type="url" placeholder="Instagram Reel ka URL paste karein (https://...)"/>
+          <div class="btns">
+            <button onclick="assistReel()">Prepare</button>
+            <button class="btn-secondary" onclick="copyText('reelResult')">Copy</button>
+          </div>
+          <div id="reelResult" class="result" aria-live="polite"></div>
+          <div class="note">⚠️ Sirf wahi content save/share karein jiske liye aapke paas permission ho. Browser restrictions (CORS) ki wajah se yahan direct download possible nahi; hum aapko safe steps aur quick-actions dete hain.</div>
+        </div>
+      </section>
+
+    </div>
+
+    <div style="margin-top:22px" class="pill">Made for sharing • Mobile friendly • No login</div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Fun Tools Hub • Share with friends 🔥
+  </footer>
+
+  <script>
+    // Utility: WhatsApp share & copy
+    function shareResult(id){
+      const text = document.getElementById(id)?.innerText?.trim();
+      if(!text){ alert('Pehle result generate kijiye.'); return; }
+      const msg = encodeURIComponent(text + '\n\nTry now: ' + window.location.href);
+      window.open('https://wa.me/?text=' + msg, '_blank');
+    }
+    async function copyText(id){
+      const el = document.getElementById(id);
+      if(!el || !el.innerText){ alert('Kuch copy karne ko nahi mila.'); return; }
+      try{ await navigator.clipboard.writeText(el.innerText); alert('Copied ✅'); }
+      catch{ alert('Copy fail. Result select karke manually copy kar lein.'); }
+    }
+
+    // Love Calculator (just for fun)
+    function calculateLove(){
+      const a = (document.getElementById('name1').value || '').trim();
+      const b = (document.getElementById('name2').value || '').trim();
+      if(!a || !b){ alert('Dono naam daliye.'); return; }
+      // playful deterministic-ish score so repeat inputs give similar feel
+      const seed = (a + '♥' + b).toLowerCase();
+      let hash = 0; for(let i=0;i<seed.length;i++){ hash = (hash*31 + seed.charCodeAt(i)) >>> 0; }
+      const love = 1 + (hash % 100);
+      document.getElementById('loveResult').innerText = `${a} ❤️ ${b} = ${love}% Love`; 
+    }
+
+    // Age Calculator (years, months, days)
+    function calculateAge(){
+      const val = document.getElementById('dob').value;
+      if(!val){ alert('DOB select kijiye.'); return; }
+      const dob = new Date(val);
+      const today = new Date();
+      let y = today.getFullYear() - dob.getFullYear();
+      let m = today.getMonth() - dob.getMonth();
+      let d = today.getDate() - dob.getDate();
+      if(d < 0){
+        // borrow days from previous month
+        const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        d += prevMonth.getDate();
+        m -= 1;
+      }
+      if(m < 0){ m += 12; y -= 1; }
+      document.getElementById('ageResult').innerText = `Aapki Umar: ${y} saal, ${m} mahine, ${d} din`;
+    }
+
+    // Jokes
+    const jokes = [
+      '😆 Teacher: Tum exam me late kyun aaye? Student: Sir, paper me likha tha – Answer the questions in the end!',
+      '😂 Pappu: Doctor, mujhe bhoolne ki bimaari ho gayi hai. Doctor: Kab se? Pappu: Kab se kya?',
+      '🤣 Wife: Suno ji, main kaisi lag rahi hoon? Husband: Kasam se, WhatsApp DP banane layak!',
+      '😅 Friend: Tere phone me balance kyu nahi hai? Reply: Kyunki balance to gym me hota hai!',
+      '🙈 Teacher: Homework kahan hai? Student: Sir, battery low thi… save nahi hua!'
+    ];
+    function generateJoke(){
+      const j = jokes[Math.floor(Math.random()*jokes.length)];
+      document.getElementById('jokeResult').innerText = j;
+    }
+
+    // Shayari
+    const shayari = {
+      love:[
+        'Teri muskurahat meri pehchan ban jaaye,\nTera saaya mera armaan ban jaaye,\nKhuda kare zindagi itni haseen ho tumhari,\nKi tumhari khushi hi meri jaan ban jaaye. 💖',
+        'Dil ke alfaz zubaan tak aate nahi,\nTumhare bina hum muskurate nahi,\nTum mile to mehsoos hua humein,\nIshq ke bina hum jeete nahi. ❤️',
+      ],
+      dosti:[
+        'Dosti ka rishta nibhaenge zindagi bhar,\nKhushiyon ki baarish me bheegenge har bar,\nAana kabhi yaad karke hume dost,\nHum bhi muskurane ka waisa hi karenge intezaar. 🤝',
+        'Na rishta na koi janam ka naata,\nPhir bhi sabse pyara hota hai yeh satha,\nJise log kehte hain dosti,\nWahi to zindagi ka asli sath hai. ✨',
+      ],
+      motivational:[
+        'Manzil unhi ko milti hai jinke sapno me jaan hoti hai,\nPankh se kuch nahi hota, hauslon se udaan hoti hai. 🚀',
+        'Haar nahi maanta main, koshish meri aadat hai,\nRukta nahi safar me, jeet meri ibadat hai. 💪',
+      ],
+      sad:[
+        'Khushiyon se zyada gham ka sauda kiya humne,\nMuskurahat ke peeche dard ko chhupa liya humne. 🌧️',
+        'Kabhi kabhi tanhaai me bhi awaaz aati hai,\nYaadon ki parchhaai aise hi sata jaati hai. 🌙',
+      ]
+    };
+    function generateShayari(){
+      const mood = document.getElementById('shayariMood').value;
+      const list = shayari[mood] || [];
+      const line = list[Math.floor(Math.random()*list.length)] || 'Kuch der baad fir koshish kijiye 🙂';
+      document.getElementById('shayariResult').innerText = line;
+    }
+
+    // Reels Saver Helper (guide + quick actions without violating ToS)
+    function assistReel(){
+      const url = (document.getElementById('reelUrl').value || '').trim();
+      const out = document.getElementById('reelResult');
+      if(!url){ out.innerText = 'Please Reel ka URL paste karein.'; return; }
+      const isInsta = /https?:\/\/(www\.)?instagram\.com\//i.test(url);
+      if(!isInsta){ out.innerText = 'Ye Instagram URL nahi lagta. Kripya sahi Reel link paste karein.'; return; }
+      const msg = [
+        '1) Link copy ho gaya. Instagram app me open karke Save/Bookmark karein.',
+        '2) Agar aapke paas creator ki permission hai, to kisi trusted downloader site/app me ye URL paste karke download kar sakte hain.',
+        '3) Hamesha creator rights ka samman karein.'
+      ].join('\n');
+      out.innerText = `Reel URL: ${url}\n\n${msg}`;
+      // Try to copy
+      navigator.clipboard?.writeText(url).catch(()=>{});
+    }
+
+    // Footer year
+    document.getElementById('year').innerText = new Date().getFullYear();
+  </script>
+</body>
+</html>
